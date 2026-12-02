@@ -5,10 +5,11 @@ import com.runhub.dto.AthleteResponse;
 import com.runhub.exception.ApiException;
 import com.runhub.model.Athlete;
 import com.runhub.repository.AthleteRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -42,10 +43,8 @@ public class AthleteService {
     }
 
     @Transactional(readOnly = true)
-    public List<AthleteResponse> findAll() {
-        return athleteRepository.findAll().stream()
-                .map(AthleteResponse::from)
-                .toList();
+    public Page<AthleteResponse> findAll(Pageable pageable) {
+        return athleteRepository.findAll(pageable).map(AthleteResponse::from);
     }
 
     @Transactional
