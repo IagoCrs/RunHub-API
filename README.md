@@ -280,7 +280,7 @@ No `POST` e no `PUT`, envie este JSON com `Content-Type: application/json`.
 
 Todos os campos são obrigatórios. A distância e o limite de participantes precisam ser maiores que zero.
 
-O evento começa com status `OPEN`. Use o `id` da resposta do cadastro nas rotas com `{id}`. Um evento que não existe retorna `404`. Tentar excluir um evento com inscrições retorna `409`.
+O evento começa com status `OPEN`. Use o `id` da resposta do cadastro nas rotas com `{id}`. Um evento que não existe retorna `404`.
 
 ## Inscrições
 
